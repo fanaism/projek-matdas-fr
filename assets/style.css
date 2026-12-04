@@ -1,0 +1,752 @@
+
+/* =====================================================
+   LINEARIS — SIGNATURE PINK EDITION
+   Elegant Academic Dashboard
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+
+/* =====================================================
+   COLOR SYSTEM
+===================================================== */
+
+:root {
+    --primary: #C76D91;
+    --primary-dark: #80445F;
+    --primary-deep: #603348;
+    --primary-light: #FCE7F0;
+
+    --pink: #F5BFD2;
+    --pink-soft: #FFF1F6;
+    --pink-muted: #E8A5BD;
+    --pink-pale: #FFF8FB;
+
+    --background: #FFF8FA;
+    --surface: #FFFFFF;
+    --surface-soft: #FFFDFE;
+
+    --text: #49313D;
+    --text-secondary: #846A78;
+    --muted: #A58B98;
+
+    --border: #F1DDE6;
+    --border-hover: #E4B7CA;
+
+    --shadow-sm: 0 3px 12px rgba(128, 68, 95, 0.04);
+    --shadow-md: 0 8px 24px rgba(128, 68, 95, 0.08);
+    --shadow-lg: 0 18px 45px rgba(128, 68, 95, 0.12);
+
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+}
+
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+.stApp {
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(245, 191, 210, 0.12),
+            transparent 28%
+        ),
+        var(--background);
+
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+}
+
+.block-container {
+    max-width: 1320px;
+    padding-top: 2.6rem;
+    padding-bottom: 4rem;
+}
+
+[data-testid="stMain"] {
+    background: transparent;
+}
+
+::selection {
+    background: #F4C9D9;
+    color: var(--primary-deep);
+}
+
+
+/* =====================================================
+   HIDE STREAMLIT CHROME
+===================================================== */
+
+#MainMenu,
+footer,
+.stDeployButton,
+[data-testid="stAppDeployButton"] {
+    visibility: hidden;
+}
+
+header[data-testid="stHeader"] {
+    background: transparent;
+}
+
+[data-testid="stToolbar"] {
+    right: 1rem;
+}
+
+
+/* =====================================================
+   TYPOGRAPHY
+===================================================== */
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Outfit', sans-serif !important;
+    color: var(--primary-dark) !important;
+    letter-spacing: -0.5px;
+}
+
+h1 {
+    font-weight: 800 !important;
+    letter-spacing: -1.5px;
+}
+
+h2 {
+    font-weight: 700 !important;
+    letter-spacing: -0.7px;
+}
+
+h3,
+h4 {
+    font-weight: 600 !important;
+}
+
+p,
+label,
+span {
+    font-family: 'DM Sans', sans-serif;
+}
+
+p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+small {
+    color: var(--muted);
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+section[data-testid="stSidebar"] {
+    background:
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(255, 255, 255, 0.08),
+            transparent 38%
+        ),
+        linear-gradient(
+            180deg,
+            #80445F 0%,
+            #70405A 55%,
+            #603348 100%
+        );
+
+    border-right: none;
+    box-shadow: 5px 0 25px rgba(96, 51, 72, 0.04);
+}
+
+section[data-testid="stSidebar"] > div {
+    padding: 1.8rem 1.2rem;
+}
+
+section[data-testid="stSidebar"] * {
+    color: #FFF5F8;
+}
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+    color: #FFFFFF !important;
+}
+
+section[data-testid="stSidebar"] p {
+    color: #E9CAD8;
+}
+
+section[data-testid="stSidebar"] hr {
+    border-color: rgba(255, 255, 255, 0.13);
+    margin: 1.5rem 0;
+}
+
+
+/* Sidebar radio navigation */
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    border-radius: 12px;
+    padding: 11px 13px;
+    margin: 4px 0;
+    transition: all 0.22s ease;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: rgba(255, 255, 255, 0.10);
+    transform: translateX(3px);
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
+    color: #FCEAF1;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 88% 20%,
+            rgba(255, 255, 255, 0.15),
+            transparent 25%
+        ),
+        linear-gradient(
+            120deg,
+            #603348 0%,
+            #80445F 40%,
+            #C76D91 78%,
+            #DE91AE 100%
+        );
+
+    padding: 55px 52px;
+    border-radius: 26px;
+
+    margin-bottom: 38px;
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+
+    box-shadow:
+        0 15px 40px rgba(128, 68, 95, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.hero::after {
+    content: "∑";
+
+    position: absolute;
+    right: 55px;
+    top: -65px;
+
+    font-family: 'Outfit', sans-serif;
+    font-size: 260px;
+    font-weight: 800;
+
+    color: rgba(255, 255, 255, 0.055);
+
+    pointer-events: none;
+    line-height: 1;
+}
+
+.hero h1 {
+    color: #FFFFFF !important;
+    font-size: clamp(38px, 4.5vw, 62px);
+    font-weight: 800;
+    line-height: 1.08;
+
+    margin-bottom: 16px;
+
+    letter-spacing: -2px;
+}
+
+.hero p {
+    color: rgba(255, 245, 249, 0.82);
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 620px;
+}
+
+.hero-tag {
+    display: inline-block;
+
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+
+    padding: 9px 14px;
+    border-radius: 50px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+
+    color: #FFF4F8;
+
+    margin-bottom: 22px;
+}
+
+
+/* =====================================================
+   SECTION HEADINGS
+===================================================== */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 35px 0 24px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    margin: 7px 0 0;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.3px;
+
+    color: var(--primary);
+}
+
+
+/* =====================================================
+   INFORMATION CARDS
+===================================================== */
+
+.info-card {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        #FFFFFF 0%,
+        #FFFCFE 100%
+    );
+
+    padding: 28px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    margin-bottom: 18px;
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.info-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    height: 3px;
+    width: 0;
+
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--pink)
+    );
+
+    transition: width 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: var(--shadow-lg);
+
+    border-color: var(--border-hover);
+}
+
+.info-card:hover::before {
+    width: 100%;
+}
+
+.info-card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+    color: var(--primary-dark) !important;
+}
+
+.info-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.stButton > button {
+    border-radius: 12px;
+    min-height: 45px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+
+    border: 1px solid var(--border);
+
+    background: #FFFFFF;
+    color: var(--primary-dark);
+
+    box-shadow: var(--shadow-sm);
+
+    transition: all 0.22s ease;
+}
+
+.stButton > button:hover {
+    border-color: var(--primary);
+
+    background: var(--pink-soft);
+    color: var(--primary-dark);
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--shadow-md);
+}
+
+.stButton > button[kind="primary"] {
+    background: linear-gradient(
+        115deg,
+        #C76D91,
+        #D889A8
+    );
+
+    color: #FFFFFF;
+    border: none;
+
+    box-shadow: 0 6px 18px rgba(199, 109, 145, 0.22);
+}
+
+.stButton > button[kind="primary"]:hover {
+    background: linear-gradient(
+        115deg,
+        #A9567B,
+        #C76D91
+    );
+
+    color: #FFFFFF;
+
+    box-shadow: 0 9px 22px rgba(199, 109, 145, 0.30);
+}
+
+
+/* =====================================================
+   INPUT FIELDS
+===================================================== */
+
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea {
+    background: #FFFFFF;
+
+    border-radius: 11px;
+    border: 1px solid var(--border);
+
+    color: var(--text);
+
+    transition: all 0.2s ease;
+}
+
+.stTextInput input:hover,
+.stNumberInput input:hover,
+.stTextArea textarea:hover {
+    border-color: var(--border-hover);
+}
+
+.stTextInput input:focus,
+.stNumberInput input:focus,
+.stTextArea textarea:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(199, 109, 145, 0.10);
+}
+
+
+/* =====================================================
+   SELECT BOX
+===================================================== */
+
+.stSelectbox div[data-baseweb="select"] {
+    border-radius: 11px;
+    border-color: var(--border);
+    background: #FFFFFF;
+}
+
+
+/* =====================================================
+   METRICS
+===================================================== */
+
+div[data-testid="stMetric"] {
+    background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #FFFAFC
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    padding: 22px;
+
+    box-shadow: var(--shadow-sm);
+
+    transition: transform 0.2s ease;
+}
+
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+div[data-testid="stMetricLabel"] {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+div[data-testid="stMetricValue"] {
+    color: var(--primary-dark);
+
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   ALERTS
+===================================================== */
+
+div[data-testid="stAlert"] {
+    border-radius: 14px;
+    border: 1px solid var(--border);
+}
+
+
+/* =====================================================
+   DIVIDERS
+===================================================== */
+
+hr {
+    border-color: var(--border) !important;
+    opacity: 0.85;
+}
+
+
+/* =====================================================
+   EXPANDERS
+===================================================== */
+
+div[data-testid="stExpander"] {
+    background: #FFFFFF;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    transition: border-color 0.2s ease;
+}
+
+div[data-testid="stExpander"]:hover {
+    border-color: var(--border-hover);
+}
+
+
+/* =====================================================
+   PROGRESS BAR
+===================================================== */
+
+div[data-testid="stProgressBar"] > div > div {
+    background: linear-gradient(
+        90deg,
+        #C76D91,
+        #E8A5BD
+    );
+}
+
+
+/* =====================================================
+   DATAFRAMES
+===================================================== */
+
+div[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+
+/* =====================================================
+   LINKS
+===================================================== */
+
+a {
+    color: var(--primary) !important;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--primary-dark) !important;
+}
+
+
+/* =====================================================
+   PAGE DESCRIPTION
+===================================================== */
+
+.page-title {
+    font-size: 43px;
+    font-weight: 800;
+
+    color: var(--primary-dark);
+
+    margin-top: 8px;
+    margin-bottom: 10px;
+}
+
+.page-description {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 700px;
+}
+
+
+/* =====================================================
+   MATRIX
+===================================================== */
+
+.matrix-note {
+    background: linear-gradient(
+        110deg,
+        #FCE7F0,
+        #FFF2F7
+    );
+
+    border: 1px solid #F1D3E0;
+    border-radius: 12px;
+
+    padding: 14px 18px;
+
+    color: #A56B86;
+    font-size: 12px;
+
+    margin-top: 15px;
+}
+
+
+/* =====================================================
+   ABOUT
+===================================================== */
+
+.about-card {
+    background: #FFFFFF;
+
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    padding: 35px;
+
+    box-shadow: var(--shadow-sm);
+}
+
+.about-card h2,
+.about-card h3 {
+    color: var(--primary-dark) !important;
+}
+
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #FFF5F9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #E8B7CC;
+    border-radius: 50px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #C76D91;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .block-container {
+        padding: 1.5rem 1.2rem 3rem;
+    }
+
+    .hero {
+        padding: 38px 30px;
+        border-radius: 20px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero::after {
+        font-size: 150px;
+        right: 10px;
+        top: 15px;
+    }
+
+    .page-title {
+        font-size: 34px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
