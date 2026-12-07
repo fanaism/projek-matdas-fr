@@ -6,21 +6,23 @@ import base64
 from pathlib import Path
 
 BASE_DIR = Path(__file__).parent
-LOGO_PATH = BASE_DIR / "assets" / "Linearis (1).png"
+LOGO_PATH = BASE_DIR / "assets" / "logo_linearis.png"
+
 
 def get_logo_src():
     data = base64.b64encode(LOGO_PATH.read_bytes()).decode()
     return f"data:image/png;base64,{data}"
 
+
 LOGO_SRC = get_logo_src()
 
 
 # ==========================================
-# PAGE CONFIGURATION
+# KONFIGURASI HALAMAN
 # ==========================================
 
 st.set_page_config(
-    page_title="LINEARIS | SPL Solver",
+    page_title="LINEARIS | Penyelesai SPL",
     page_icon="∑",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -28,22 +30,24 @@ st.set_page_config(
 
 
 # ==========================================
-# LOAD CSS
+# MEMUAT CSS
 # ==========================================
-
-from pathlib import Path
 
 def load_css():
     css_path = Path(__file__).parent / "assets" / "style.css"
+
     with open(css_path, "r", encoding="utf-8") as file:
         st.markdown(
             f"<style>{file.read()}</style>",
             unsafe_allow_html=True
         )
 
+
 load_css()
+
+
 # ==========================================
-# NAVIGATION
+# NAVIGASI
 # ==========================================
 
 def navigate_to(page):
@@ -55,23 +59,21 @@ if "page" not in st.session_state:
 
 
 with st.sidebar:
+
     st.markdown(
-        f'<img src="{LOGO_SRC}" style="width:300px;">',
+        f'<img src="{LOGO_SRC}" style="width:180px; max-width:100%; height:auto;">',
         unsafe_allow_html=True
     )
 
     st.divider()
 
-    st.markdown('<p class="menu-label">NAVIGATION</p>',
-                unsafe_allow_html=True)
-
     page = st.radio(
-        "Navigation",
+        "Navigasi",
         [
             "Dashboard",
-            "SPL Solver",
-            "Learn Mathematics",
-            "About"
+            "Penyelesai SPL",
+            "Belajar Matematika",
+            "Tentang"
         ],
         key="page",
         label_visibility="collapsed"
@@ -82,10 +84,10 @@ with st.sidebar:
     st.markdown("""
         <div class="sidebar-footer">
             <span class="status-dot"></span>
-            SYSTEM ONLINE
+            SISTEM AKTIF
             <br><br>
             <small>LINEARIS v1.0.0</small>
-            <small>Built with Python & Streamlit</small>
+            <small>Dibuat dengan Python & Streamlit</small>
         </div>
     """, unsafe_allow_html=True)
 
@@ -99,8 +101,8 @@ if page == "Dashboard":
     st.markdown("""
         <div class="section-heading">
             <div>
-                <span class="eyebrow">OVERVIEW</span>
-                <h2>Your Workspace</h2>
+                <span class="eyebrow">RINGKASAN</span>
+                <h2>Ruang Kerja Anda</h2>
             </div>
         </div>
     """, unsafe_allow_html=True)
@@ -110,28 +112,28 @@ if page == "Dashboard":
     with col1:
         st.markdown("""<div class="info-card">
 <div class="card-number">01</div>
-<div class="eyebrow">CALCULATION</div>
-<h3>Matrix Solver</h3>
-<p>Solve systems of linear equations using Gauss-Jordan elimination.</p>
-<span class="card-tag">NUMERICAL METHODS ↗</span>
+<div class="eyebrow">PERHITUNGAN</div>
+<h3>Penyelesai Matriks</h3>
+<p>Selesaikan sistem persamaan linear menggunakan metode eliminasi Gauss-Jordan.</p>
+<span class="card-tag">METODE NUMERIK ↗</span>
 </div>""", unsafe_allow_html=True)
 
     with col2:
         st.markdown("""<div class="info-card">
 <div class="card-number">02</div>
-<div class="eyebrow">EDUCATION</div>
-<h3>Learn Mathematics</h3>
-<p>Understand matrices, pivots, and elementary row operations.</p>
-<span class="card-tag">LEARNING CENTER ↗</span>
+<div class="eyebrow">EDUKASI</div>
+<h3>Belajar Matematika</h3>
+<p>Pelajari matriks, elemen pivot, dan operasi baris elementer.</p>
+<span class="card-tag">PUSAT PEMBELAJARAN ↗</span>
 </div>""", unsafe_allow_html=True)
 
     with col3:
         st.markdown("""<div class="info-card">
 <div class="card-number">03</div>
-<div class="eyebrow">ANALYSIS</div>
-<h3>Solution Analysis</h3>
-<p>Discover unique, infinite, and inconsistent solutions.</p>
-<span class="card-tag">SYSTEM ANALYSIS ↗</span>
+<div class="eyebrow">ANALISIS</div>
+<h3>Analisis Solusi</h3>
+<p>Kenali solusi tunggal, solusi tak hingga, dan sistem yang tidak konsisten.</p>
+<span class="card-tag">ANALISIS SISTEM ↗</span>
 </div>""", unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
@@ -139,33 +141,34 @@ if page == "Dashboard":
     st.markdown("""
         <div class="cta-panel">
             <div>
-                <span class="eyebrow">READY WHEN YOU ARE</span>
-                <h2>Let's solve something.</h2>
-                <p>Start exploring your system of equations.</p>
+                <span class="eyebrow">SIAP UNTUK MEMULAI?</span>
+                <h2>Mari selesaikan persamaan.</h2>
+                <p>Mulai eksplorasi sistem persamaan linear Anda.</p>
             </div>
         </div>
     """, unsafe_allow_html=True)
 
     st.button(
-        "Open Solver  ↗",
+        "Buka Penyelesai SPL  ↗",
         type="primary",
         key="dashboard_solver",
         on_click=navigate_to,
-        args=("SPL Solver",)
+        args=("Penyelesai SPL",)
     )
-    
+
+
 # ==========================================
-# SPL SOLVER
+# PENYELESAI SPL
 # ==========================================
 
-elif page == "SPL Solver":
+elif page == "Penyelesai SPL":
 
     st.markdown("""
-        <span class="eyebrow">CALCULATION WORKSPACE</span>
-        <h1 class="page-title">SPL Solver</h1>
+        <span class="eyebrow">RUANG PERHITUNGAN</span>
+        <h1 class="page-title">Penyelesai SPL</h1>
         <p class="page-description">
-            Configure your system, enter coefficients,
-            and calculate its solution.
+            Atur sistem persamaan, masukkan nilai koefisien,
+            dan hitung hasil penyelesaiannya.
         </p>
     """, unsafe_allow_html=True)
 
@@ -175,7 +178,7 @@ elif page == "SPL Solver":
 
     with col1:
         equations = st.number_input(
-            "Number of equations",
+            "Jumlah persamaan",
             min_value=1,
             max_value=10,
             value=2,
@@ -184,18 +187,18 @@ elif page == "SPL Solver":
 
     with col2:
         variables = st.number_input(
-            "Number of variables",
+            "Jumlah variabel",
             min_value=1,
             max_value=10,
             value=2,
             key="variable_count"
         )
 
-    st.markdown("### Augmented Matrix")
+    st.markdown("### Matriks Augmentasi")
 
     st.caption(
-        "Enter the coefficient values and constants "
-        "for each equation."
+        "Masukkan nilai koefisien dan konstanta "
+        "untuk setiap persamaan."
     )
 
     matrix = []
@@ -218,7 +221,7 @@ elif page == "SPL Solver":
             row.append(value)
 
         constant = cols[int(variables)].number_input(
-            "Constant",
+            "Konstanta",
             value=0.0,
             key=f"constant_{i}",
             format="%.4f"
@@ -230,14 +233,14 @@ elif page == "SPL Solver":
     st.markdown("""
         <div class="matrix-note">
             <span>ⓘ</span>
-            Last column represents the constant values.
+            Kolom terakhir menunjukkan nilai konstanta.
         </div>
     """, unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
 
     if st.button(
-        "Calculate Solution  →",
+        "Hitung Penyelesaian  →",
         type="primary",
         use_container_width=True
     ):
@@ -254,7 +257,7 @@ elif page == "SPL Solver":
 
         except Exception as error:
 
-            st.error(f"Calculation failed: {error}")
+            st.error(f"Perhitungan gagal: {error}")
 
     result = st.session_state.get("solver_result")
 
@@ -262,11 +265,11 @@ elif page == "SPL Solver":
 
         st.divider()
 
-        st.markdown("### Results")
+        st.markdown("### Hasil Perhitungan")
 
         st.info(result["message"])
 
-        st.markdown("#### Reduced Row Echelon Form")
+        st.markdown("#### Bentuk Eselon Baris Tereduksi (RREF)")
 
         st.dataframe(
             result["rref"],
@@ -276,7 +279,7 @@ elif page == "SPL Solver":
 
         if result["type"] == "unique":
 
-            st.markdown("#### Solution Values")
+            st.markdown("#### Nilai Penyelesaian")
 
             solution_cols = st.columns(
                 len(result["solutions"])
@@ -294,51 +297,51 @@ elif page == "SPL Solver":
         elif result["type"] == "infinite":
 
             st.warning(
-                "This system has infinitely many solutions."
+                "Sistem ini memiliki tak hingga banyak penyelesaian."
             )
 
         else:
 
             st.error(
-                "This system is inconsistent "
-                "and has no solution."
+                "Sistem ini tidak konsisten "
+                "dan tidak memiliki penyelesaian."
             )
 
 
 # ==========================================
-# LEARN MATHEMATICS
+# BELAJAR MATEMATIKA
 # ==========================================
 
-elif page == "Learn Mathematics":
+elif page == "Belajar Matematika":
 
     st.markdown("""
-        <span class="eyebrow">KNOWLEDGE CENTER</span>
-        <h1 class="page-title">Learn Mathematics</h1>
+        <span class="eyebrow">PUSAT PEMBELAJARAN</span>
+        <h1 class="page-title">Belajar Matematika</h1>
         <p class="page-description">
-            Explore the foundations behind linear systems.
+            Pelajari dasar-dasar dan konsep dalam sistem persamaan linear.
         </p>
     """, unsafe_allow_html=True)
 
-    with st.expander("01 — What is a System of Linear Equations?"):
+    with st.expander("01 — Apa Itu Sistem Persamaan Linear?"):
 
         st.write("""
-        A system of linear equations is a collection
-        of equations involving the same variables.
+        Sistem Persamaan Linear adalah kumpulan persamaan
+        yang melibatkan variabel yang sama.
 
-        The goal is to find values that satisfy
-        all equations simultaneously.
+        Tujuannya adalah mencari nilai variabel yang memenuhi
+        seluruh persamaan secara bersamaan.
         """)
 
         st.latex(r"2x + y = 5")
 
         st.latex(r"x - y = 1")
 
-    with st.expander("02 — Gauss-Jordan Elimination"):
+    with st.expander("02 — Metode Eliminasi Gauss-Jordan"):
 
         st.write("""
-        Gauss-Jordan elimination transforms an augmented
-        matrix into Reduced Row Echelon Form (RREF)
-        using elementary row operations.
+        Eliminasi Gauss-Jordan merupakan metode untuk mengubah
+        matriks augmentasi menjadi Bentuk Eselon Baris Tereduksi
+        (RREF) menggunakan operasi baris elementer.
         """)
 
         st.latex(
@@ -348,27 +351,27 @@ elif page == "Learn Mathematics":
             r"\end{array}\right]"
         )
 
-    with st.expander("03 — Elementary Row Operations"):
+    with st.expander("03 — Operasi Baris Elementer"):
 
         st.markdown("""
-        - Swap two rows.
-        - Multiply a row by a nonzero scalar.
-        - Add a multiple of one row to another.
+        - Menukar posisi dua baris.
+        - Mengalikan suatu baris dengan konstanta bukan nol.
+        - Menambahkan kelipatan suatu baris ke baris lainnya.
         """)
 
 
 # ==========================================
-# ABOUT
+# TENTANG
 # ==========================================
 
-elif page == "About":
+elif page == "Tentang":
 
     st.markdown("""
-        <span class="eyebrow">PROJECT INFORMATION</span>
-        <h1 class="page-title">About LINEARIS</h1>
+        <span class="eyebrow">INFORMASI PROYEK</span>
+        <h1 class="page-title">Tentang LINEARIS</h1>
         <p class="page-description">
-            A mathematical workspace built to make
-            linear equation solving more approachable.
+            Ruang kerja matematika yang dirancang untuk
+            mempermudah penyelesaian persamaan linear.
         </p>
     """, unsafe_allow_html=True)
 
@@ -376,18 +379,18 @@ elif page == "About":
 
     st.markdown("""
         <div class="about-card">
-            <h2>Our Purpose</h2>
+            <h2>Tujuan Kami</h2>
             <p>
-                LINEARIS is an interactive application
-                designed to solve Systems of Linear
-                Equations (SPL) using Gauss-Jordan
-                elimination and Elementary Row Operations.
+                LINEARIS merupakan aplikasi interaktif
+                yang dirancang untuk menyelesaikan Sistem
+                Persamaan Linear (SPL) menggunakan metode
+                eliminasi Gauss-Jordan dan Operasi Baris Elementer.
             </p>
             <br>
-            <h3>Technology Stack</h3>
-            <p>Python · Streamlit · Custom CSS</p>
+            <h3>Teknologi yang Digunakan</h3>
+            <p>Python · Streamlit · CSS Kustom</p>
             <br>
-            <h3>Version</h3>
-            <p>1.0.0 — Initial Development</p>
+            <h3>Versi</h3>
+            <p>1.0.0 — Pengembangan Awal</p>
         </div>
     """, unsafe_allow_html=True)
