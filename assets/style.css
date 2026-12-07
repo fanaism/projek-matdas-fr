@@ -44,6 +44,12 @@
 
 
 /* =====================================================
+   LOGO
+===================================================== */
+
+
+
+/* =====================================================
    GLOBAL
 ===================================================== */
 
@@ -749,4 +755,86 @@ a:hover {
         animation: none !important;
     }
 
+}
+
+/* =====================================================
+   DASHBOARD CARD (PINK)
+===================================================== */
+
+.info-card {
+    background: linear-gradient(145deg, #FFF1F6 0%, #FCE7F0 100%);
+    border: 1.5px solid var(--pink);
+    min-height: 240px;
+}
+
+.card-number {
+    display: inline-block;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+}
+
+.card-tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--primary-dark);
+}
+
+/* =====================================================
+   EXPANDER PINK (Learn Mathematics)
+===================================================== */
+
+div[data-testid="stExpander"] {
+    background: linear-gradient(145deg, #FFF1F6 0%, #F5BFD2 100%);
+    border: 2.0px solid var(--pink);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    margin-bottom: 12px;
+    transition: all 0.22s ease;
+}
+
+/* Hilangkan garis gelap bawaan di dalam expander */
+div[data-testid="stExpander"] details {
+    border: none;
+    background: transparent;
+}
+
+/* Judul expander (01 — What is ...) */
+div[data-testid="stExpander"] summary {
+    background: transparent;
+    padding: 14px 18px;
+}
+
+div[data-testid="stExpander"] summary p {
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+div[data-testid="stExpander"] summary svg {
+    color: var(--primary);
+}
+
+/* Efek saat disentuh kursor */
+div[data-testid="stExpander"]:hover {
+    border-color: var(--primary);
+    background: linear-gradient(145deg, #FFE6F0 0%, #F9D9E8 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Isi expander setelah dibuka */
+div[data-testid="stExpander"] [data-testid="stExpanderDetails"] {
+    background: rgba(255, 255, 255, 0.7);
+    border-top: 1px dashed var(--pink);
+    padding: 18px 20px;
 }

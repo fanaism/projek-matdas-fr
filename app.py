@@ -2,6 +2,18 @@
 import streamlit as st
 from solver.solver import solve
 
+import base64
+from pathlib import Path
+
+BASE_DIR = Path(__file__).parent
+LOGO_PATH = BASE_DIR / "assets" / "Linearis (1).png"
+
+def get_logo_src():
+    data = base64.b64encode(LOGO_PATH.read_bytes()).decode()
+    return f"data:image/png;base64,{data}"
+
+LOGO_SRC = get_logo_src()
+
 
 # ==========================================
 # PAGE CONFIGURATION
@@ -19,17 +31,17 @@ st.set_page_config(
 # LOAD CSS
 # ==========================================
 
+from pathlib import Path
+
 def load_css():
-    with open("assets/style.css", "r", encoding="utf-8") as file:
+    css_path = Path(__file__).parent / "assets" / "style.css"
+    with open(css_path, "r", encoding="utf-8") as file:
         st.markdown(
             f"<style>{file.read()}</style>",
             unsafe_allow_html=True
         )
 
-
 load_css()
-
-
 # ==========================================
 # NAVIGATION
 # ==========================================
@@ -43,16 +55,10 @@ if "page" not in st.session_state:
 
 
 with st.sidebar:
-
-    st.markdown("""
-        <div class="sidebar-brand">
-            <div class="brand-icon">∑</div>
-            <div>
-                <h2>LINEARIS</h2>
-                <p>MATHEMATICAL WORKSPACE</p>
-            </div>
-        </div>
-    """, unsafe_allow_html=True)
+    st.markdown(
+        f'<img src="{LOGO_SRC}" style="width:300px;">',
+        unsafe_allow_html=True
+    )
 
     st.divider()
 
@@ -90,7 +96,6 @@ with st.sidebar:
 
 if page == "Dashboard":
 
-
     st.markdown("""
         <div class="section-heading">
             <div>
@@ -103,46 +108,31 @@ if page == "Dashboard":
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        st.markdown("""
-            <div class="feature-card">
-                <div class="feature-icon">01</div>
-                <span class="card-tag">CALCULATION</span>
-                <h3>Matrix Solver</h3>
-                <p>
-                    Solve systems of linear equations
-                    using Gauss-Jordan elimination.
-                </p>
-                <div class="card-bottom">NUMERICAL METHODS ↗</div>
-            </div>
-        """, unsafe_allow_html=True)
+        st.markdown("""<div class="info-card">
+<div class="card-number">01</div>
+<div class="eyebrow">CALCULATION</div>
+<h3>Matrix Solver</h3>
+<p>Solve systems of linear equations using Gauss-Jordan elimination.</p>
+<span class="card-tag">NUMERICAL METHODS ↗</span>
+</div>""", unsafe_allow_html=True)
 
     with col2:
-        st.markdown("""
-            <div class="feature-card">
-                <div class="feature-icon">02</div>
-                <span class="card-tag">EDUCATION</span>
-                <h3>Learn Mathematics</h3>
-                <p>
-                    Understand matrices, pivots,
-                    and elementary row operations.
-                </p>
-                <div class="card-bottom">LEARNING CENTER ↗</div>
-            </div>
-        """, unsafe_allow_html=True)
+        st.markdown("""<div class="info-card">
+<div class="card-number">02</div>
+<div class="eyebrow">EDUCATION</div>
+<h3>Learn Mathematics</h3>
+<p>Understand matrices, pivots, and elementary row operations.</p>
+<span class="card-tag">LEARNING CENTER ↗</span>
+</div>""", unsafe_allow_html=True)
 
     with col3:
-        st.markdown("""
-            <div class="feature-card">
-                <div class="feature-icon">03</div>
-                <span class="card-tag">ANALYSIS</span>
-                <h3>Solution Analysis</h3>
-                <p>
-                    Discover unique, infinite,
-                    and inconsistent solutions.
-                </p>
-                <div class="card-bottom">SYSTEM ANALYSIS ↗</div>
-            </div>
-        """, unsafe_allow_html=True)
+        st.markdown("""<div class="info-card">
+<div class="card-number">03</div>
+<div class="eyebrow">ANALYSIS</div>
+<h3>Solution Analysis</h3>
+<p>Discover unique, infinite, and inconsistent solutions.</p>
+<span class="card-tag">SYSTEM ANALYSIS ↗</span>
+</div>""", unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
 
@@ -156,12 +146,14 @@ if page == "Dashboard":
         </div>
     """, unsafe_allow_html=True)
 
-    if st.button("Open Solver  ↗", type="primary",
-                 key="dashboard_solver"):
-        navigate_to("SPL Solver")
-        st.rerun()
-
-
+    st.button(
+        "Open Solver  ↗",
+        type="primary",
+        key="dashboard_solver",
+        on_click=navigate_to,
+        args=("SPL Solver",)
+    )
+    
 # ==========================================
 # SPL SOLVER
 # ==========================================
